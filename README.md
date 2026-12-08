@@ -8,7 +8,7 @@
 ![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-blue)
 ![Dependencies none](https://img.shields.io/badge/dependencies-none-brightgreen)
 
-![Screenshot](assets/screenshot.png)
+![Screenshot](assets/Screenshot.png)
 
 Shell Script Runner is a small desktop app for macOS. Point it at a directory and it lists
 the executable shell scripts there. Select one (or several), fill in the arguments the script
