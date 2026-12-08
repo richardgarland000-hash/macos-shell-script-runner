@@ -1,4 +1,4 @@
-# Shell Script Runner
+# MacOS Shell Script Runner
 
 **Run the shell scripts in a folder from a window — with argument fields, live output, saved logs, and a password dialog for `sudo`.**
 
