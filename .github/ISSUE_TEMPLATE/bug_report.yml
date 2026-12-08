@@ -1,0 +1,52 @@
+name: Bug report
+description: Something does not work the way the README says it should
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **Remove any passwords or other secrets** from anything you paste here.
+  - type: input
+    id: version
+    attributes:
+      label: Shell Script Runner version
+      description: Run `python3 script_runner.py --version`
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      placeholder: "e.g. 15.1"
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python and Tk versions, and where Python came from
+      description: The first line in the app's output area shows the versions.
+      placeholder: "e.g. Python 3.12.7 / Tk 8.6 from python.org"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: If a script is involved, include the comment lines at its top (`# argument ...`, `# run as ...`).
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected to happen
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead
+      description: Paste the text from the output area, with secrets removed.
+      render: text
+    validations:
+      required: true

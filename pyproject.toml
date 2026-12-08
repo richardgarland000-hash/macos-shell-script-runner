@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shell-script-runner"
+dynamic = ["version"]
+description = "A macOS desktop app that runs the shell scripts in a folder: argument fields, live output, saved logs, and a password dialog for sudo."
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+keywords = ["macos", "shell", "bash", "zsh", "scripts", "tkinter", "sysadmin", "gui", "sudo"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: MacOS X",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: MacOS :: MacOS X",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Systems Administration",
+]
+
+[project.scripts]
+shell-script-runner = "script_runner:main"
+
+[tool.setuptools]
+py-modules = ["script_runner"]
+
+[tool.setuptools.dynamic]
+version = {attr = "script_runner.__version__"}
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

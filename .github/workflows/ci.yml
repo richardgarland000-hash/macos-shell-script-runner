@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  linux:
+    name: Linux (virtual display)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Tk, a virtual display, pytest and shellcheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-tk python3-pytest xvfb shellcheck
+      - name: Run the tests
+        run: xvfb-run -a python3 -m pytest -v
+      - name: Lint the example scripts
+        run: shellcheck examples/*.sh
+
+  macos:
+    name: macOS (Python ${{ matrix.python-version }})
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install pytest
+        run: python -m pip install pytest
+      - name: Run the tests
+        run: python -m pytest -v
